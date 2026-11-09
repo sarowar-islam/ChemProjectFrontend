@@ -154,7 +154,7 @@ export default function AlumniDetailsPage() {
     { id: 'education', label: 'Education', icon: GraduationCap, count: member.education?.length },
     { id: 'expertise', label: 'Research & Expertise', icon: Award },
     { id: 'publications', label: 'Publications', icon: BookOpen, count: publications.length },
-    { id: 'lab', label: 'Lab Experience', icon: BookMarked },
+    // { id: 'lab', label: 'Lab Experience', icon: BookMarked },
   ];
 
   return (

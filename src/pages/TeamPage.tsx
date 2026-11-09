@@ -286,7 +286,7 @@ function MemberCard({ member, delay, featured }: { member: TeamMember; delay: st
         <h3 className={`font-heading font-semibold text-foreground group-hover:text-accent transition-colors ${featured ? 'text-base sm:text-xl' : 'text-sm sm:text-lg'}`}>
           {member.name}
         </h3>
-        <p className="text-xs sm:text-sm text-secondary-foreground mt-1">{normalizeMemberTitle(member.title)}</p>
+        <p className="text-xs sm:text-sm text-secondary-foreground mt-1">{normalizeMemberTitle(member.currentTitle?.trim() || member.title)}</p>
 
         {/* Top 2% Scientist Badge for Prof. Dr. Yunus Ahmed */}
         {(member.name.toLowerCase().includes('yunus ahmed') || member.username?.toLowerCase().includes('yunus')) && (

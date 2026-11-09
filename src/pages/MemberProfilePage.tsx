@@ -134,6 +134,10 @@ export default function MemberProfilePage() {
     );
   }
 
+  const currentTitle = member.currentTitle?.trim() || member.title || 'Team Member';
+  const currentOrganization = member.currentOrganization?.trim() || 'Biochemical and Environmental Research Lab (BCER Lab)';
+  const currentLocation = member.location?.trim() || 'CUET, Chittagong';
+
   const navTabs: { id: PortfolioTab; label: string; icon: any; count?: number }[] = [
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'position', label: 'Current Position', icon: Briefcase },
@@ -142,14 +146,14 @@ export default function MemberProfilePage() {
     { id: 'education', label: 'Education', icon: GraduationCap, count: member.education?.length },
     { id: 'expertise', label: 'Research & Expertise', icon: Award },
     { id: 'publications', label: 'Publications', icon: BookOpen, count: publications.length },
-    { id: 'lab', label: 'Lab Experience', icon: BookMarked },
+    // { id: 'lab', label: 'Lab Experience', icon: BookMarked },
   ];
 
   return (
     <div className="min-h-screen bg-background pb-28">
       <SEO
-        title={member ? `${member.name} - ${member.title || 'Team Member'}` : 'Team Member Portfolio'}
-        description={member ? `Professional academic portfolio of ${member.name}, ${member.title || 'Team Member'} at BCER Lab.` : 'Research team member profile at BCER Lab.'}
+        title={`${member.name} - ${currentTitle}`}
+        description={`Professional academic portfolio of ${member.name}, ${currentTitle} at BCER Lab.`}
         canonicalPath={`/team/${username}`}
         image={member?.photoUrl || '/photos/bcerlab-og-image.png'}
         type="profile"
@@ -159,7 +163,7 @@ export default function MemberProfilePage() {
           "mainEntity": {
             "@type": "Person",
             "name": member.name,
-            "jobTitle": member.title,
+            "jobTitle": currentTitle,
             "worksFor": {
               "@type": "ResearchOrganization",
               "name": "Biochemical and Environmental Research Lab (BCER Lab)"
@@ -212,7 +216,7 @@ export default function MemberProfilePage() {
 
             {/* 3. Center Current Title / Role */}
             <p className="text-xl sm:text-2xl font-semibold text-accent mb-2">
-              {member.title || 'Research Team Member'}
+              {currentTitle}
             </p>
 
             {/* Top 2% Scientist Badge for Prof. Dr. Yunus Ahmed */}
@@ -237,11 +241,11 @@ export default function MemberProfilePage() {
             <div className="flex flex-wrap items-center justify-center gap-3 text-sm text-muted-foreground font-medium mb-4">
               <span className="flex items-center gap-1.5 text-foreground font-semibold bg-secondary/80 px-3.5 py-1.5 rounded-full border border-border">
                 <Building2 className="w-4 h-4 text-accent" />
-                Biochemical and Environmental Research Lab (BCER Lab)
+                {currentOrganization}
               </span>
               <span className="flex items-center gap-1 bg-secondary/80 px-3 py-1.5 rounded-full border border-border">
                 <MapPin className="w-4 h-4 text-accent" />
-                CUET, Chittagong
+                {currentLocation}
               </span>
             </div>
 
@@ -425,8 +429,8 @@ export default function MemberProfilePage() {
                 <div className="bg-card border border-border rounded-3xl p-6 shadow-card flex flex-col justify-between">
                   <div>
                     <span className="text-xs font-bold text-accent uppercase tracking-wider mb-1 block">Role & Position</span>
-                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">{member.title || 'Team Member'}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">Biochemical and Environmental Research Lab (BCER Lab)</p>
+                    <h3 className="font-heading text-xl font-bold text-foreground mb-2">{currentTitle}</h3>
+                    <p className="text-sm text-muted-foreground mb-4">{currentOrganization}</p>
                   </div>
                   <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                     <span>Member Since</span>
@@ -540,31 +544,41 @@ export default function MemberProfilePage() {
               <div className="space-y-4">
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Title / Designation</p>
-                  <p className="text-2xl font-bold text-foreground">{member.title || 'Team Member'}</p>
+                  <p className="text-2xl font-bold text-foreground">{currentTitle}</p>
                 </div>
 
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Laboratory / Organization</p>
-                  <p className="text-xl font-semibold text-foreground">Biochemical and Environmental Research Lab (BCER Lab)</p>
+                  <p className="text-xl font-semibold text-foreground">{currentOrganization}</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="p-4 rounded-2xl bg-secondary/50 border border-border">
                     <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Department / Position Type</p>
-                    <p className="text-base font-medium text-foreground capitalize">{member.position || 'Research Member'}</p>
+                    <p className="text-base font-medium text-foreground">{member.currentDepartment || member.position || 'Research Member'}</p>
                   </div>
                   <div className="p-4 rounded-2xl bg-secondary/50 border border-border">
                     <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Location</p>
-                    <p className="text-base font-medium text-foreground">CUET, Chittagong</p>
+                    <p className="text-base font-medium text-foreground">{currentLocation}</p>
                   </div>
                 </div>
 
                 {member.joinedDate && (
                   <div className="p-4 rounded-2xl bg-secondary/50 border border-border">
-                    <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Joined Date</p>
+                    <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Joining Date</p>
                     <p className="text-base font-medium text-foreground">
                       {new Date(member.joinedDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                     </p>
+                  </div>
+                )}
+                
+                {member.currentPositionDescription && (
+                  <div className="p-4 rounded-2xl bg-secondary/50 border border-border">
+                    <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Responsibilities</p>
+                    <div
+                      className="prose dark:prose-invert max-w-none text-foreground text-sm"
+                      dangerouslySetInnerHTML={{ __html: linkifyHtml(member.currentPositionDescription) }}
+                    />
                   </div>
                 )}
               </div>
@@ -764,7 +778,7 @@ export default function MemberProfilePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Lab Position / Role</p>
-                  <p className="text-base font-bold text-foreground">{member.title || 'Research Member'}</p>
+                  <p className="text-base font-bold text-foreground">{member.labAffiliation || 'Biochemical and Environmental Research Lab (BCER Lab)'}</p>
                 </div>
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Laboratory Affiliation</p>

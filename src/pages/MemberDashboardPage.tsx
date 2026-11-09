@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
+import { useQueryClient } from '@tanstack/react-query';
 import {
   LogOut,
   Save,
@@ -41,7 +42,6 @@ import { authService } from '@/services/auth.service';
 import { scholarService, ScholarPublication, ScholarProfile } from '@/services';
 import { TeamMember, SocialLink, CareerItem, EducationItem } from '@/services/types';
 import RichTextEditor from '@/components/RichTextEditor';
-import { stripHtml } from '@/lib/htmlUtils';
 import { normalizeMemberTitle } from '@/lib/memberSorting';
 
 type ActiveSection =
@@ -67,10 +67,13 @@ const VALID_SECTIONS: ActiveSection[] = [
   'settings',
 ];
 
-export default function AlumniDashboardPage() {
+export default function MemberDashboardPage() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const queryClient = useQueryClient();
+  const sectionParam = searchParams.get('section') as ActiveSection | null;
+  const activeSection = sectionParam && VALID_SECTIONS.includes(sectionParam) ? sectionParam : 'dashboard';
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [member, setMember] = useState<TeamMember | null>(null);
   const [publications, setPublications] = useState<ScholarPublication[]>([]);
@@ -82,37 +85,9 @@ export default function AlumniDashboardPage() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [pubsLoading, setPubsLoading] = useState(false);
 
-  const getInitialSection = (): ActiveSection => {
-    const sectionParam = searchParams.get('section') as ActiveSection | null;
-    if (sectionParam && VALID_SECTIONS.includes(sectionParam)) {
-      return sectionParam;
-    }
-    const saved = localStorage.getItem('alumni_active_section') as ActiveSection | null;
-    if (saved && VALID_SECTIONS.includes(saved)) {
-      return saved;
-    }
-    return 'dashboard';
-  };
-
-  const [activeSection, setActiveSectionState] = useState<ActiveSection>(getInitialSection);
-
   const setActiveSection = (section: ActiveSection) => {
-    setActiveSectionState(section);
-    localStorage.setItem('alumni_active_section', section);
     setSearchParams(section === 'dashboard' ? {} : { section }, { replace: true });
   };
-
-  useEffect(() => {
-    const sectionParam = searchParams.get('section') as ActiveSection | null;
-    if (sectionParam && VALID_SECTIONS.includes(sectionParam)) {
-      if (sectionParam !== activeSection) {
-        setActiveSectionState(sectionParam);
-        localStorage.setItem('alumni_active_section', sectionParam);
-      }
-    } else if (!sectionParam && activeSection !== 'dashboard') {
-      setSearchParams({ section: activeSection }, { replace: true });
-    }
-  }, [searchParams, activeSection, setSearchParams]);
 
   // Form states
   const [name, setName] = useState('');
@@ -135,6 +110,7 @@ export default function AlumniDashboardPage() {
   const [currentDepartment, setCurrentDepartment] = useState('');
   const [location, setLocation] = useState('');
   const [currentPositionStartDate, setCurrentPositionStartDate] = useState('');
+  const [joinedDate, setJoinedDate] = useState('');
   const [currentPositionDescription, setCurrentPositionDescription] = useState('');
   const [formerRole, setFormerRole] = useState('');
   const [labAffiliation, setLabAffiliation] = useState('');
@@ -221,6 +197,7 @@ export default function AlumniDashboardPage() {
     setCurrentDepartment(m.currentDepartment || '');
     setLocation(m.location || '');
     setCurrentPositionStartDate(m.currentPositionStartDate || '');
+    setJoinedDate(m.joinedDate?.slice(0, 10) || '');
     setCurrentPositionDescription(m.currentPositionDescription || '');
     setFormerRole(m.formerRole || '');
     setLabAffiliation(m.labAffiliation || '');
@@ -277,6 +254,7 @@ export default function AlumniDashboardPage() {
       const res = await teamService.uploadMemberPhoto(uname, file);
       if (res.success && res.data) {
         setPhotoUrl(res.data.photoUrl);
+        queryClient.invalidateQueries({ queryKey: ['members'] });
         setSuccessMessage('Photo uploaded successfully!');
         setTimeout(() => setSuccessMessage(''), 3000);
       } else {
@@ -331,6 +309,7 @@ export default function AlumniDashboardPage() {
       currentDepartment,
       location,
       currentPositionStartDate,
+      joinedDate,
       currentPositionDescription,
       formerRole,
       labAffiliation,
@@ -346,6 +325,7 @@ export default function AlumniDashboardPage() {
 
       if (res.success && res.data) {
         applyMemberData(res.data);
+        queryClient.invalidateQueries({ queryKey: ['members'] });
         setSuccessMessage('Profile updated and saved to database successfully!');
         setTimeout(() => setSuccessMessage(''), 3000);
       } else {
@@ -387,6 +367,7 @@ export default function AlumniDashboardPage() {
       currentDepartment,
       location,
       currentPositionStartDate,
+      joinedDate,
       currentPositionDescription,
       formerRole,
       labAffiliation,
@@ -401,6 +382,7 @@ export default function AlumniDashboardPage() {
       const res = await teamService.updateMemberProfile(uname, payload);
       if (res.success && res.data) {
         applyMemberData(res.data);
+        queryClient.invalidateQueries({ queryKey: ['members'] });
         setSuccessMessage('Saved to database successfully!');
         setTimeout(() => setSuccessMessage(''), 3000);
       } else {
@@ -554,8 +536,8 @@ export default function AlumniDashboardPage() {
                 <img src="/photos/Logo.png" alt="Logo" className="w-full h-full object-contain" />
               </div>
               <div className="hidden sm:flex items-center gap-2">
-                <span className="font-heading text-xs lg:text-sm font-semibold text-foreground">
-                  Alumni Portal
+                <span className="font-heading text-xs lg:text-2xl font-semibold text-foreground">
+                  Team Member Portal
                 </span>
               </div>
             </Link>
@@ -607,7 +589,7 @@ export default function AlumniDashboardPage() {
               <div className="flex-1 min-w-0">
                 <p className="font-medium text-foreground text-sm truncate">{member?.name}</p>
                 <p className="text-xs text-muted-foreground truncate">
-                  {normalizeMemberTitle(member?.title || '') || currentTitle || (member?.position === 'alumni' ? 'Alumnus' : (member?.position ? member.position.charAt(0).toUpperCase() + member.position.slice(1).replace('_', ' ') : 'Research Team Member'))}
+                  {normalizeMemberTitle(currentTitle || member?.title || '') || (member?.position === 'alumni' ? 'Alumnus' : (member?.position ? member.position.charAt(0).toUpperCase() + member.position.slice(1).replace('_', ' ') : 'Research Team Member'))}
                 </p>
               </div>
             </div>
@@ -659,7 +641,7 @@ export default function AlumniDashboardPage() {
                     Welcome back, {member?.name?.split(' ')[0]}!
                   </h1>
                   <p className="text-muted-foreground text-sm">
-                    Manage your alumni professional profile, career history, and publications.
+                    Manage your team member profile, current position, career history, and publications.
                   </p>
                 </div>
                 {slug && (
@@ -922,13 +904,13 @@ export default function AlumniDashboardPage() {
                       className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                     />
                   </div>
+                
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Starting Year / Date</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">Team Joining Date</label>
                     <input
-                      type="text"
-                      value={currentPositionStartDate}
-                      onChange={(e) => setCurrentPositionStartDate(e.target.value)}
-                      placeholder="e.g., 2024 or Jan 2024"
+                      type="date"
+                      value={joinedDate}
+                      onChange={(e) => setJoinedDate(e.target.value)}
                       className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                     />
                   </div>
