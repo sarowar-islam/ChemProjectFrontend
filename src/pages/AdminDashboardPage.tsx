@@ -207,8 +207,7 @@ export default function AdminDashboardPage() {
               </div>
               <div className="hidden sm:flex flex-col leading-tight">
                 <span className="font-heading text-xs lg:text-sm font-semibold text-foreground">
-                  <span>Biochemical and </span>
-                  <span className="text-[#15803D]">Environmental</span>
+                  <span className="text-[#0000FF]">BIO-CHEMICAL & ENVIRONMENTAL</span>
                 </span>
                 <span className="text-[9px] lg:text-[10px] uppercase tracking-[0.3em] text-[#15803D] font-medium mt-0.5">
                   Research Lab

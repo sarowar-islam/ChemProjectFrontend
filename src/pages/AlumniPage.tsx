@@ -52,7 +52,7 @@ export default function AlumniPage() {
     <div className="min-h-screen bg-background">
       <SEO
         title="Alumni Directory"
-        description="Explore the professional directory of former lab members of Biochemical and Environmental Research Lab (BCER Lab)."
+        description="Explore the professional directory of former lab members of Bio-Chemical & Environmental Research Lab (BCER Lab)."
         canonicalPath="/alumni"
       />
       {/* Hero Section */}

@@ -51,4 +51,4 @@ Test how links share across platforms using official debuggers:
 
 ## 6. Ongoing Monitoring
 - [ ] Check Search Console Coverage and Performance reports after 1–2 weeks to inspect indexed pages, click-through rates, and organic keyword impressions.
-- [ ] Monitor AI search engine citation performance (ChatGPT, Claude, Google SGE / Gemini search) for queries related to "Biochemical and Environmental Research Lab", "BCER Lab", and "Professor Dr. Yunus Ahmed".
+- [ ] Monitor AI search engine citation performance (ChatGPT, Claude, Google SGE / Gemini search) for queries related to "Bio-Chemical & Environmental Research Lab", "BCER Lab", and "Professor Dr. Yunus Ahmed".

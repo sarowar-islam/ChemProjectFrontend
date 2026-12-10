@@ -85,7 +85,7 @@ export default function HomePage() {
   const homeSchema = {
     "@context": "https://schema.org",
     "@type": "ResearchOrganization",
-    "name": "Biochemical and Environmental Research Lab",
+    "name": "Bio-Chemical & Environmental Research Lab",
     "alternateName": "BCER Lab",
     "url": "https://bcerlab.com",
     "logo": "https://bcerlab.com/photos/Logo.png",
@@ -264,7 +264,7 @@ export default function HomePage() {
               ) : (
                 <div className="space-y-4 text-muted-foreground text-base sm:text-lg leading-relaxed mb-6">
                   <p>
-                    Welcome to the Biochemical and Environmental Research Lab (BCERL)! Led by Professor Dr. Yunus Ahmed, our interdisciplinary research group is dedicated to pioneering sustainable, cutting-edge solutions for environmental remediation and public health protection. We bridge advanced oxidation processes (AOPs), functional nanomaterials, molecular diagnostics, and artificial intelligence to combat critical global challenges, including emerging water contaminants and antimicrobial resistance (AMR).
+                    Welcome to the Bio-Chemical & Environmental Research Lab (BCERL)! Led by Professor Dr. Yunus Ahmed, our interdisciplinary research group is dedicated to pioneering sustainable, cutting-edge solutions for environmental remediation and public health protection. We bridge advanced oxidation processes (AOPs), functional nanomaterials, molecular diagnostics, and artificial intelligence to combat critical global challenges, including emerging water contaminants and antimicrobial resistance (AMR).
                   </p>
                   <div>
                     <p className="font-semibold text-foreground mb-2">Through our website, you can explore:</p>

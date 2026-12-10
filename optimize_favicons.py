@@ -44,7 +44,7 @@ print(f"✓ Created optimized favicon.ico (16x16, 32x32, 48x48)")
 
 # Create site.webmanifest
 manifest = {
-    "name": "Biochemical and Environmental Research Lab (BCER Lab)",
+    "name": "Bio-Chemical & Environmental Research Lab (BCER Lab)",
     "short_name": "BCER Lab",
     "icons": [
         {

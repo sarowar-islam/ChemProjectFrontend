@@ -180,7 +180,7 @@ export default function AlumniDetailsPage() {
             "image": member.photoUrl || "https://bcerlab.com/photos/blank_profile.png",
             "alumniOf": {
               "@type": "ResearchOrganization",
-              "name": "Biochemical and Environmental Research Lab (BCER Lab)"
+              "name": "Bio-Chemical & Environmental Research Lab (BCER Lab)"
             }
           }
         } : undefined}

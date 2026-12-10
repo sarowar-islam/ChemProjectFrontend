@@ -41,7 +41,7 @@ export default function TeamPage() {
     <div>
       <SEO
         title="Our Research Team"
-        description="Meet the dedicated researchers, faculty, and students driving scientific discoveries at Biochemical and Environmental Research Lab (BCER Lab)."
+        description="Meet the dedicated researchers, faculty, and students driving scientific discoveries at Bio-Chemical & Environmental Research Lab (BCER Lab)."
         canonicalPath="/team"
       />
       {/* Hero Section */}

@@ -135,7 +135,7 @@ export default function MemberProfilePage() {
   }
 
   const currentTitle = member.currentTitle?.trim() || member.title || 'Team Member';
-  const currentOrganization = member.currentOrganization?.trim() || 'Biochemical and Environmental Research Lab (BCER Lab)';
+  const currentOrganization = member.currentOrganization?.trim() || 'Bio-Chemical & Environmental Research Lab (BCER Lab)';
   const currentLocation = member.location?.trim() || 'CUET, Chittagong';
 
   const navTabs: { id: PortfolioTab; label: string; icon: any; count?: number }[] = [
@@ -166,7 +166,7 @@ export default function MemberProfilePage() {
             "jobTitle": currentTitle,
             "worksFor": {
               "@type": "ResearchOrganization",
-              "name": "Biochemical and Environmental Research Lab (BCER Lab)"
+              "name": "Bio-Chemical & Environmental Research Lab (BCER Lab)"
             },
             "description": member.bio?.replace(/<[^>]*>/g, ''),
             "image": member.photoUrl || "https://bcerlab.com/photos/blank_profile.png"
@@ -445,7 +445,7 @@ export default function MemberProfilePage() {
                   <div>
                     <span className="text-xs font-bold text-accent uppercase tracking-wider mb-1 block">Research Focus</span>
                     <h3 className="font-heading text-xl font-bold text-foreground mb-2">{member.researchArea || 'General Chemistry'}</h3>
-                    <p className="text-sm text-muted-foreground mb-4">Active research and publications in biochemical and environmental sciences.</p>
+                    <p className="text-sm text-muted-foreground mb-4">Active research and publications in Bio-Chemical & environmental sciences.</p>
                   </div>
                   <div className="pt-4 border-t border-border flex items-center justify-between text-xs text-muted-foreground">
                     <span>Publications Count</span>
@@ -778,11 +778,11 @@ export default function MemberProfilePage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Lab Position / Role</p>
-                  <p className="text-base font-bold text-foreground">{member.labAffiliation || 'Biochemical and Environmental Research Lab (BCER Lab)'}</p>
+                  <p className="text-base font-bold text-foreground">{member.labAffiliation || 'Bio-Chemical & Environmental Research Lab (BCER Lab)'}</p>
                 </div>
                 <div className="p-5 rounded-2xl bg-secondary/50 border border-border">
                   <p className="text-xs text-muted-foreground uppercase font-semibold mb-1">Laboratory Affiliation</p>
-                  <p className="text-base font-bold text-foreground">Biochemical and Environmental Research Lab (BCER Lab)</p>
+                  <p className="text-base font-bold text-foreground">Bio-Chemical & Environmental Research Lab (BCER Lab)</p>
                 </div>
               </div>
             </div>

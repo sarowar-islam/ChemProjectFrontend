@@ -9,8 +9,8 @@ interface SEOProps {
   schema?: object | object[];
 }
 
-const SITE_NAME = 'Biochemical and Environmental Research Lab (BCER Lab)';
-const DEFAULT_DESCRIPTION = 'Official website of the Biochemical and Environmental Research Lab (BCER Lab), led by Professor Dr. Yunus Ahmed at CUET. Advancing environmental remediation, nanomaterials, and sustainable chemistry.';
+const SITE_NAME = 'Bio-Chemical & Environmental Research Lab (BCER Lab)';
+const DEFAULT_DESCRIPTION = 'Official website of the Bio-Chemical & Environmental Research Lab (BCER Lab), led by Professor Dr. Yunus Ahmed at CUET. Advancing environmental remediation, nanomaterials, and sustainable chemistry.';
 const BASE_URL = 'https://bcerlab.com';
 const DEFAULT_IMAGE = `${BASE_URL}/photos/bcerlab-og-image.png`;
 
@@ -54,7 +54,7 @@ export function SEO({
     setOgMeta('og:url', canonicalUrl);
     setOgMeta('og:image', image.startsWith('http') ? image : `${BASE_URL}${image}`);
     setOgMeta('og:type', type);
-    setOgMeta('og:site_name', 'Biochemical and Environmental Research Lab (BCER Lab)');
+    setOgMeta('og:site_name', 'Bio-Chemical & Environmental Research Lab (BCER Lab)');
 
     // Twitter
     const setTwitterMeta = (name: string, content: string) => {
