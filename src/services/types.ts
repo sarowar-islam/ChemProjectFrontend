@@ -36,6 +36,8 @@ export interface TeamMember {
   email: string;
   securityCode?: string;
   phone?: string;
+  whatsapp?: string;
+  telegram?: string;
   position: 'team_leader' | 'faculty' | 'researcher' | 'student' | 'Administrative' | 'alumni';
   title: string;
   researchArea: string;

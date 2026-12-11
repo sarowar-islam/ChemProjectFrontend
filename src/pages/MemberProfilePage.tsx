@@ -29,6 +29,7 @@ import { scholarService, ScholarPublication, ScholarProfile } from '@/services';
 import { TeamMember } from '@/services/types';
 import { linkifyHtml } from '@/lib/htmlUtils';
 import { SEO } from '@/components/SEO';
+import { MemberContactDialog, hasPublicContact } from '@/components/MemberContactDialog';
 
 type PortfolioTab =
   | 'overview'
@@ -50,6 +51,7 @@ export default function MemberProfilePage() {
   const [pubsLoading, setPubsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState<PortfolioTab>('overview');
   const [imageError, setImageError] = useState(false);
+  const [contactOpen, setContactOpen] = useState(false);
 
   const createSlug = (title: string) => {
     if (!title) return '';
@@ -259,15 +261,17 @@ export default function MemberProfilePage() {
             )}
 
             {/* 5. Center Contact & Action Buttons */}
+            <MemberContactDialog member={member} open={contactOpen} onOpenChange={setContactOpen} />
             <div className="flex flex-wrap items-center justify-center gap-3 mb-6">
-              {member.email && member.isEmailPublic !== false && (
-                <a
-                  href={`mailto:${member.email}`}
+              {hasPublicContact(member) && (
+                <button
+                  type="button"
+                  onClick={() => setContactOpen(true)}
                   className="inline-flex items-center gap-2 px-6 py-2.5 bg-accent text-primary-foreground rounded-xl text-sm font-semibold hover:bg-accent/90 transition-all shadow-md hover:-translate-y-0.5"
                 >
                   <Mail className="w-4 h-4" />
                   Contact
-                </a>
+                </button>
               )}
               {member.googleScholarLink && (
                 <a

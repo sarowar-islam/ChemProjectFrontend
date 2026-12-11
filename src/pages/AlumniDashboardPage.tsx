@@ -118,6 +118,8 @@ export default function AlumniDashboardPage() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
+  const [whatsapp, setWhatsapp] = useState('');
+  const [telegram, setTelegram] = useState('');
   const [bio, setBio] = useState('');
   const [photoUrl, setPhotoUrl] = useState('');
   const [googleScholarLink, setGoogleScholarLink] = useState('');
@@ -207,6 +209,8 @@ export default function AlumniDashboardPage() {
     setName(m.name || '');
     setEmail(m.email || '');
     setPhone(m.phone || '');
+    setWhatsapp(m.whatsapp || '');
+    setTelegram(m.telegram || '');
     setBio(m.bio || '');
     setPhotoUrl(m.photoUrl || '');
     setGoogleScholarLink(m.googleScholarLink || '');
@@ -317,6 +321,8 @@ export default function AlumniDashboardPage() {
       name,
       email,
       phone,
+      whatsapp,
+      telegram,
       bio,
       photoUrl,
       googleScholarLink,
@@ -373,6 +379,8 @@ export default function AlumniDashboardPage() {
       name,
       email,
       phone,
+      whatsapp,
+      telegram,
       bio,
       photoUrl,
       googleScholarLink,
@@ -828,11 +836,32 @@ export default function AlumniDashboardPage() {
                     />
                   </div>
                   <div>
-                    <label className="block text-sm font-medium text-foreground mb-2">Phone Number</label>
+                    <label className="block text-sm font-medium text-foreground mb-2">Mobile / Phone Number</label>
                     <input
                       type="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
+                      placeholder="e.g., +880 1711-000000"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">WhatsApp Number</label>
+                    <input
+                      type="tel"
+                      value={whatsapp}
+                      onChange={(e) => setWhatsapp(e.target.value)}
+                      placeholder="e.g., +880 1711-000000"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Telegram Number or Username</label>
+                    <input
+                      type="text"
+                      value={telegram}
+                      onChange={(e) => setTelegram(e.target.value)}
+                      placeholder="e.g., +880 1711-000000 or @username"
                       className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
                     />
                   </div>
@@ -1448,6 +1477,44 @@ export default function AlumniDashboardPage() {
                 )}
               </div>
 
+              {/* Contact Numbers */}
+              <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
+                <h2 className="font-heading text-lg text-foreground mb-2">Contact Numbers</h2>
+                <p className="text-xs text-muted-foreground">Add the numbers you want visitors to see when they click Contact on your profile. Empty platforms are hidden automatically.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Mobile / Phone Number</label>
+                    <input
+                      type="tel"
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="e.g., +880 1711-000000"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">WhatsApp Number</label>
+                    <input
+                      type="tel"
+                      value={whatsapp}
+                      onChange={(e) => setWhatsapp(e.target.value)}
+                      placeholder="e.g., +880 1711-000000"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-foreground mb-2">Telegram Number or Username</label>
+                    <input
+                      type="text"
+                      value={telegram}
+                      onChange={(e) => setTelegram(e.target.value)}
+                      placeholder="e.g., +880 1711-000000 or @username"
+                      className="w-full bg-card border border-border rounded-xl px-4 py-2.5 text-foreground text-sm"
+                    />
+                  </div>
+                </div>
+              </div>
+
               {/* Privacy Preferences */}
               <div className="bg-card border border-border rounded-2xl p-6 shadow-sm space-y-4">
                 <h2 className="font-heading text-lg text-foreground mb-2">Privacy & Contact Visibility</h2>
@@ -1460,6 +1527,18 @@ export default function AlumniDashboardPage() {
                     type="checkbox"
                     checked={isEmailPublic}
                     onChange={(e) => setIsEmailPublic(e.target.checked)}
+                    className="w-5 h-5 rounded border-border text-accent focus:ring-accent"
+                  />
+                </div>
+                <div className="flex items-center justify-between p-3 rounded-xl bg-secondary">
+                  <div>
+                    <p className="font-medium text-foreground text-sm">Make Contact Numbers Public</p>
+                    <p className="text-xs text-muted-foreground">Allow visitors on the alumni details page to view your mobile, WhatsApp, and Telegram.</p>
+                  </div>
+                  <input
+                    type="checkbox"
+                    checked={isContactPublic}
+                    onChange={(e) => setIsContactPublic(e.target.checked)}
                     className="w-5 h-5 rounded border-border text-accent focus:ring-accent"
                   />
                 </div>

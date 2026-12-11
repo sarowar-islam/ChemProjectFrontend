@@ -95,9 +95,11 @@ export function BookingRequestDialog({ instrument, events, open, onOpenChange, i
     setError('');
     if (!range) return setError('Please select a date, start time and end time.');
     if (timeProblem) return setError(timeProblem);
-    if (!form.requesterName.trim() || !form.requesterEmail.trim() || !form.affiliation.trim())
-      return setError('Please fill in your name, email and affiliation.');
+    if (!form.requesterName.trim() || !form.requesterEmail.trim() || !form.requesterPhone.trim() || !form.affiliation.trim())
+      return setError('Please fill in your name, email, phone number and affiliation.');
     if (!/^\S+@\S+\.\S+$/.test(form.requesterEmail)) return setError('Please enter a valid email address.');
+    if (form.requesterPhone.replace(/\D/g, '').length < 6)
+      return setError('Please enter a valid phone number.');
     if (!form.purposeTitle.trim() || !form.purposeDescription.trim())
       return setError('Please describe your research or intended usage.');
 
@@ -107,7 +109,7 @@ export function BookingRequestDialog({ instrument, events, open, onOpenChange, i
       requesterId: user?.id,
       requesterName: form.requesterName.trim(),
       requesterEmail: form.requesterEmail.trim(),
-      requesterPhone: form.requesterPhone.trim() || undefined,
+      requesterPhone: form.requesterPhone.trim(),
       affiliation: form.affiliation.trim(),
       supervisorName: form.supervisorName.trim() || undefined,
       purposeTitle: form.purposeTitle.trim(),
@@ -201,8 +203,8 @@ export function BookingRequestDialog({ instrument, events, open, onOpenChange, i
                 <Input id="bk-email" type="email" placeholder="e.g. john@cuet.ac.bd" value={form.requesterEmail} onChange={set('requesterEmail')} />
               </div>
               <div className="space-y-1.5">
-                <Label htmlFor="bk-phone">Phone</Label>
-                <Input id="bk-phone" value={form.requesterPhone} onChange={set('requesterPhone')} />
+                <Label htmlFor="bk-phone">Phone number *</Label>
+                <Input id="bk-phone" type="tel" placeholder="e.g. +880 1711-000000" value={form.requesterPhone} onChange={set('requesterPhone')} />
               </div>
               <div className="space-y-1.5">
                 <Label htmlFor="bk-aff">Position &amp; affiliation *</Label>
