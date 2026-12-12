@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, ExternalLink, Facebook, Linkedin, GraduationCap, LogIn } from 'lucide-react';
+import { Mail, MapPin, ExternalLink, LogIn } from 'lucide-react';
+import { FacebookIcon, LinkedInIcon, GoogleScholarIcon } from '@/components/PlatformIcons';
 
 export function Footer() {
   return (
@@ -108,28 +109,28 @@ export function Footer() {
               href="https://facebook.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-accent/10 text-muted-foreground hover:text-accent transition-all"
+              className="p-2 rounded-full hover:bg-secondary hover:scale-110 transition-all"
               aria-label="Facebook"
             >
-              <Facebook className="w-5 h-5" />
+              <FacebookIcon className="w-5 h-5" />
             </a>
             <a
               href="https://linkedin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-accent/10 text-muted-foreground hover:text-accent transition-all"
+              className="p-2 rounded-full hover:bg-secondary hover:scale-110 transition-all"
               aria-label="LinkedIn"
             >
-              <Linkedin className="w-5 h-5" />
+              <LinkedInIcon className="w-5 h-5" />
             </a>
             <a
               href="https://scholar.google.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="p-2 rounded-full hover:bg-accent/10 text-muted-foreground hover:text-accent transition-all"
+              className="p-2 rounded-full hover:bg-secondary hover:scale-110 transition-all"
               aria-label="Google Scholar"
             >
-              <GraduationCap className="w-5 h-5" />
+              <GoogleScholarIcon className="w-5 h-5" />
             </a>
           </div>
           

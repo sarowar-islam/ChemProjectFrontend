@@ -11,13 +11,6 @@ import {
   Award,
   Briefcase,
   RefreshCw,
-  Globe,
-  Linkedin,
-  Facebook,
-  Instagram,
-  Twitter,
-  Github,
-  Youtube,
   Building2,
   BookMarked,
   User,
@@ -26,6 +19,12 @@ import {
   CheckCircle2,
   Share2,
 } from 'lucide-react';
+import {
+  GoogleScholarIcon,
+  OrcidIcon,
+  ResearchGateIcon,
+  PlatformIcon,
+} from '@/components/PlatformIcons';
 import { teamService } from '@/services/team.service';
 import { scholarService, ScholarPublication, ScholarProfile } from '@/services';
 import { TeamMember } from '@/services/types';
@@ -252,8 +251,8 @@ export default function AlumniDetailsPage() {
 
             {/* Research Focus Tag */}
             {member.researchArea && (
-              <div className="mb-6">
-                <span className="px-4 py-1.5 bg-accent/15 text-accent rounded-full text-xs sm:text-sm font-semibold border border-accent/20">
+              <div className="mb-6 flex justify-center">
+                <span className="inline-block max-w-3xl px-4 py-2 bg-accent/15 text-accent rounded-2xl text-xs sm:text-sm font-semibold border border-accent/20 leading-relaxed">
                   Focus: {member.researchArea}
                 </span>
               </div>
@@ -279,7 +278,7 @@ export default function AlumniDetailsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-5 py-2.5 bg-card text-foreground rounded-xl text-sm font-semibold hover:bg-secondary transition-all border border-border shadow-sm hover:-translate-y-0.5"
                 >
-                  <BookOpen className="w-4 h-4 text-accent" />
+                  <GoogleScholarIcon className="w-4 h-4 shrink-0" />
                   Google Scholar
                 </a>
               )}
@@ -290,9 +289,7 @@ export default function AlumniDetailsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 bg-card text-foreground rounded-xl text-sm font-semibold hover:bg-secondary transition-all border border-border shadow-sm hover:-translate-y-0.5"
                 >
-                  <svg className="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.375c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.72 3.47h1.44v11.78H6.649V7.845zm5.31 0h3.585c2.616 0 4.239 1.638 4.239 4.097 0 2.476-1.623 4.11-4.239 4.11h-2.146v3.573H11.96V7.845zm1.44 6.78h2.001c1.785 0 2.766-.937 2.766-2.683 0-1.734-.981-2.67-2.766-2.67h-2.001v5.353z"/>
-                  </svg>
+                  <OrcidIcon className="w-4 h-4 shrink-0" />
                   ORCID
                 </a>
               )}
@@ -303,9 +300,7 @@ export default function AlumniDetailsPage() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2.5 bg-card text-foreground rounded-xl text-sm font-semibold hover:bg-secondary transition-all border border-border shadow-sm hover:-translate-y-0.5"
                 >
-                  <svg className="w-4 h-4 text-emerald-700 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M19.59 2.41a12 12 0 1 0 0 19.18 12 12 0 0 0 0-19.18zM9.54 16.55H8.33V7.45h1.21zm4.77 0h-1.21v-4.1h-2.14v4.1H8.33V7.45h1.21v3.95h2.14V7.45h1.21z"/>
-                  </svg>
+                  <ResearchGateIcon className="w-4 h-4 shrink-0" />
                   ResearchGate
                 </a>
               )}
@@ -325,29 +320,18 @@ export default function AlumniDetailsPage() {
             {/* 6. Social Links Row */}
             {member.socialLinks && member.socialLinks.length > 0 && (
               <div className="flex flex-wrap items-center justify-center gap-2.5">
-                {member.socialLinks.map((link, idx) => {
-                  const plat = link.platform.toLowerCase();
-                  let IconComp = Globe;
-                  if (plat.includes('linkedin')) IconComp = Linkedin;
-                  else if (plat.includes('facebook')) IconComp = Facebook;
-                  else if (plat.includes('instagram')) IconComp = Instagram;
-                  else if (plat.includes('twitter') || plat.includes('x')) IconComp = Twitter;
-                  else if (plat.includes('github')) IconComp = Github;
-                  else if (plat.includes('youtube')) IconComp = Youtube;
-
-                  return (
-                    <a
-                      key={idx}
-                      href={link.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title={link.platform}
-                      className="p-3 rounded-full bg-card hover:bg-accent hover:text-primary-foreground text-foreground border border-border transition-all shadow-sm hover:-translate-y-0.5"
-                    >
-                      <IconComp className="w-4 h-4" />
-                    </a>
-                  );
-                })}
+                {member.socialLinks.map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={link.platform}
+                    className="p-2.5 rounded-full bg-card hover:bg-secondary text-foreground border border-border transition-all shadow-sm hover:-translate-y-0.5"
+                  >
+                    <PlatformIcon platform={link.platform} className="w-5 h-5" />
+                  </a>
+                ))}
               </div>
             )}
 

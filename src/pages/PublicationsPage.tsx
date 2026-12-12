@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { FileText, ExternalLink, BookOpen, GraduationCap, Quote, Award, RefreshCw } from 'lucide-react';
+import { GoogleScholarIcon } from '@/components/PlatformIcons';
 import { scholarService, ScholarPublication, ScholarProfile } from '@/services';
 import { settingsService } from '@/services/settings.service';
 import { useQuery } from '@tanstack/react-query';
@@ -377,6 +378,7 @@ export default function PublicationsPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-5 sm:px-6 py-2.5 sm:py-3 bg-card text-accent rounded-lg sm:rounded-xl font-semibold hover:bg-secondary transition-colors shrink-0 text-sm sm:text-base"
             >
+              <GoogleScholarIcon className="w-4 h-4 sm:w-5 sm:h-5 shrink-0" />
               Google Scholar
               <ExternalLink className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </a>

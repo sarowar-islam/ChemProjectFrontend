@@ -1,6 +1,7 @@
 import { useState, useMemo } from 'react';
 import { Link } from 'react-router-dom';
-import { Users, Search, GraduationCap, Building2, MapPin, ExternalLink, Briefcase, Linkedin, BookOpen, Globe, LogIn } from 'lucide-react';
+import { Users, Search, GraduationCap, Building2, MapPin, ExternalLink, Briefcase, Globe, LogIn } from 'lucide-react';
+import { GoogleScholarIcon, LinkedInIcon } from '@/components/PlatformIcons';
 import { teamService } from '@/services/team.service';
 import { TeamMember } from '@/services/types';
 import { sortAlumniByJoinDate } from '@/lib/memberSorting';
@@ -193,13 +194,13 @@ export default function AlumniPage() {
                   <div className="pt-4 border-t border-border flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       {alumnus.googleScholarLink && (
-                        <span className="p-1.5 rounded-lg bg-secondary text-muted-foreground hover:text-accent transition-colors" title="Google Scholar">
-                          <BookOpen className="w-3.5 h-3.5" />
+                        <span className="p-1.5 rounded-lg bg-secondary transition-colors" title="Google Scholar">
+                          <GoogleScholarIcon className="w-3.5 h-3.5" />
                         </span>
                       )}
                       {alumnus.socialLinks?.some((l) => l.platform.toLowerCase().includes('linkedin')) && (
-                        <span className="p-1.5 rounded-lg bg-secondary text-muted-foreground hover:text-accent transition-colors" title="LinkedIn">
-                          <Linkedin className="w-3.5 h-3.5" />
+                        <span className="p-1.5 rounded-lg bg-secondary transition-colors" title="LinkedIn">
+                          <LinkedInIcon className="w-3.5 h-3.5" />
                         </span>
                       )}
                     </div>
