@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
-import { Bell, AlertCircle, Calendar, ArrowLeft, Share2 } from 'lucide-react';
+import { Bell, Calendar, ArrowLeft, Share2 } from 'lucide-react';
 import { noticeService } from '@/services/notice.service';
 import { Notice } from '@/services/types';
 
@@ -59,8 +59,6 @@ export default function NoticeDetailPage() {
     );
   }
 
-  const isImportant = notice.priority === 'important';
-
   return (
     <div className="bg-background min-h-screen py-10 sm:py-16">
       <div className="container-wide max-w-3xl">
@@ -73,18 +71,13 @@ export default function NoticeDetailPage() {
         </button>
 
         {/* Notice Card Container */}
-        <div className={`bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-sm ${isImportant ? 'border-l-4 border-l-red-500' : ''}`}>
+        <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-sm">
           <div className="flex items-start gap-4 mb-6">
-            <div className={`p-3 rounded-xl ${isImportant ? 'bg-red-100 text-red-500 dark:bg-red-500/20' : 'bg-accent/15 text-accent'}`}>
-              {isImportant ? <AlertCircle className="w-6 h-6" /> : <Bell className="w-6 h-6" />}
+            <div className="p-3 rounded-xl bg-accent/15 text-accent">
+              <Bell className="w-6 h-6" />
             </div>
             <div className="flex-1 min-w-0">
               <div className="flex flex-wrap items-center gap-2 mb-2">
-                {isImportant && (
-                  <span className="px-2.5 py-0.5 rounded text-xs font-semibold bg-red-100 text-red-600 dark:bg-red-500/20 dark:text-red-300">
-                    Important Notice
-                  </span>
-                )}
                 <div className="flex items-center gap-1.5 text-xs text-muted-foreground">
                   <Calendar className="w-3.5 h-3.5 text-accent" />
                   {new Date(notice.date).toLocaleDateString('en-US', {

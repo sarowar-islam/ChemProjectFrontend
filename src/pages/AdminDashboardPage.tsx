@@ -1179,11 +1179,6 @@ function NoticesView({
                 <div className="min-w-0">
                   <div className="flex items-center gap-2 mb-1">
                     <h3 className="font-medium text-foreground">{notice.title}</h3>
-                    {notice.priority === 'important' && (
-                      <span className="px-2 py-0.5 rounded text-xs font-medium bg-[#FEE2E2] text-[#EF4444]">
-                        Important
-                      </span>
-                    )}
                   </div>
                   <p className="text-xs text-muted-foreground">
                     Published By: <span className="font-medium text-foreground">{notice.publishedBy || 'Department of Chemistry'}</span> | {new Date(notice.date).toLocaleDateString()}
@@ -1264,16 +1259,6 @@ function NoticesView({
                   <span className="text-xs text-muted-foreground">No file attached</span>
                 )}
               </div>
-            </div>
-            <div>
-              <Label htmlFor="priority" className="text-muted-foreground">Priority</Label>
-              <Select value={formData.priority} onValueChange={(v) => setFormData({ ...formData, priority: v as 'normal' | 'important' })}>
-                <SelectTrigger className="bg-card border-border text-foreground"><SelectValue /></SelectTrigger>
-                <SelectContent className="bg-card border-border">
-                  <SelectItem value="normal">Normal</SelectItem>
-                  <SelectItem value="important">Important</SelectItem>
-                </SelectContent>
-              </Select>
             </div>
           </div>
           <DialogFooter>

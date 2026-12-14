@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { FlaskConical, BookOpen, Users, FolderKanban, GraduationCap, ArrowRight, Bell, Info, Beaker, Atom, Microscope, Award, Target, Sparkles, Calendar, Newspaper, Image as ImageIcon, FileText, ExternalLink } from 'lucide-react';
+import { FlaskConical, BookOpen, Users, FolderKanban, GraduationCap, ArrowRight, Bell, Info, Beaker, Atom, Microscope, Award, Target, Sparkles, Calendar, Newspaper, Image as ImageIcon } from 'lucide-react';
 import { adminService } from '@/services/admin.service';
 import { noticeService } from '@/services/notice.service';
 import { newsService } from '@/services/news.service';
@@ -11,6 +11,7 @@ import HeroTitle from '@/components/HeroTitle';
 import { linkifyHtml } from '@/lib/htmlUtils';
 import { SEO } from '@/components/SEO';
 import { InstrumentsOverview } from '@/components/InstrumentsOverview';
+import { NoticeCard } from '@/components/NoticeCard';
 import { inlineUrl } from '@/lib/utils';
 
 export default function HomePage() {
@@ -149,7 +150,7 @@ export default function HomePage() {
 
             {/* Right Column: Featured Images Slideshow */}
             <div className="relative animate-fade-in-up" style={{ animationDelay: '0.3s' }}>
-              <div className="relative z-10 rounded-2xl overflow-hidden shadow-elevated border-2 border-border bg-card h-[320px] sm:h-[400px] lg:h-[450px]">
+              <div className="relative z-10 rounded-2xl overflow-hidden shadow-elevated border-2 border-border bg-card aspect-square w-full max-w-[540px] mx-auto">
                 {heroImages.length === 0 ? (
                   <div className="absolute inset-0 flex flex-col items-center justify-center bg-secondary/40 text-muted-foreground p-6 text-center">
                     <ImageIcon className="w-16 h-16 mb-2 opacity-50" />
@@ -393,7 +394,7 @@ export default function HomePage() {
           {loading ? (
             Array.from({ length: 4 }).map((_, i) => (
               <div key={i} className="bg-card border border-border rounded-xl overflow-hidden animate-pulse">
-                <div className="h-44 bg-secondary" />
+                <div className="aspect-square w-full bg-secondary" />
                 <div className="p-5">
                   <div className="h-4 w-1/3 bg-secondary rounded mb-3" />
                   <div className="h-5 w-full bg-secondary rounded mb-2" />
@@ -435,84 +436,30 @@ export default function HomePage() {
           </Link>
         </div>
 
-        <div className="bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
-          {loading ? (
-            <div className="p-8 space-y-4">
-              {Array.from({ length: 3 }).map((_, i) => (
-                <div key={i} className="h-12 bg-secondary/60 rounded-xl animate-pulse" />
-              ))}
-            </div>
-          ) : recentNotices.length === 0 ? (
-            <div className="text-center py-12">
-              <Bell className="w-12 h-12 mx-auto text-muted-foreground mb-4 opacity-50" />
-              <p className="text-muted-foreground">No notices available.</p>
-            </div>
-          ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-secondary/50 border-b border-border text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                    <th className="py-4 px-4 sm:px-6 w-16 text-center">Sl</th>
-                    <th className="py-4 px-4 sm:px-6">Notice Title</th>
-                    <th className="py-4 px-4 sm:px-6">Published By</th>
-                    <th className="py-4 px-4 sm:px-6 w-36">Published Date</th>
-                    <th className="py-4 px-4 sm:px-6 w-28 text-center">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border text-sm">
-                  {recentNotices.map((notice, index) => {
-                    const isImportant = notice.priority === 'important';
-                    return (
-                      <tr key={notice.id} className="hover:bg-secondary/30 transition-colors group">
-                        <td className="py-4 px-4 sm:px-6 text-center font-medium text-muted-foreground">
-                          {index + 1}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
-                              {notice.title}
-                            </span>
-                            {isImportant && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-600 shrink-0">
-                                Important
-                              </span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-muted-foreground">
-                          {notice.publishedBy || 'Department of Chemistry'}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-muted-foreground whitespace-nowrap">
-                          {new Date(notice.date).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-center">
-                          {notice.fileUrl ? (
-                            <a
-                              href={inlineUrl(notice.fileUrl)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#166534] text-white hover:bg-[#166534]/90 transition-all shadow-sm"
-                            >
-                              <FileText className="w-3.5 h-3.5" />
-                              Details
-                              <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
-                            </a>
-                          ) : (
-                            <span className="text-xs text-muted-foreground italic">No file</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          )}
-        </div>
+        {loading ? (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 3 }).map((_, i) => (
+              <div key={i} className="bg-card border border-border rounded-xl overflow-hidden animate-pulse">
+                <div className="h-52 bg-secondary" />
+                <div className="p-5 space-y-3">
+                  <div className="h-5 w-4/5 bg-secondary rounded" />
+                  <div className="h-4 w-1/2 bg-secondary rounded" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : recentNotices.length === 0 ? (
+          <div className="bg-card border border-border rounded-2xl shadow-sm text-center py-12">
+            <Bell className="w-12 h-12 mx-auto text-muted-foreground mb-4 opacity-50" />
+            <p className="text-muted-foreground">No notices available.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {recentNotices.map((notice) => (
+              <NoticeCard key={notice.id} notice={notice} />
+            ))}
+          </div>
+        )}
 
         <div className="mt-4 text-center sm:hidden">
           <Link to="/notices" className="inline-flex items-center gap-2 text-accent font-medium hover:text-accent/80 transition-all">
@@ -575,7 +522,7 @@ function NewsCard({ newsItem, delay }: { newsItem: News; delay: string }) {
 
   return (
     <Link to={`/news/${slug}`} className="bg-card border border-border rounded-xl overflow-hidden hover:border-accent/30 transition-all duration-300 animate-fade-in-up group shadow-sm flex flex-col" style={{ animationDelay: delay }}>
-      <div className="h-44 w-full overflow-hidden bg-secondary relative">
+      <div className="aspect-square w-full overflow-hidden bg-secondary relative">
         {firstImageUrl ? (
           <img src={firstImageUrl} alt={newsItem.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
         ) : (

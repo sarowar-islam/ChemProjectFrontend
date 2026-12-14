@@ -56,7 +56,7 @@ export default function NewsPage() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {Array.from({ length: 6 }).map((_, i) => (
               <div key={i} className="bg-card border border-border rounded-xl overflow-hidden animate-pulse">
-                <div className="h-48 bg-secondary" />
+                <div className="aspect-square w-full bg-secondary" />
                 <div className="p-6">
                   <div className="h-5 w-3/4 bg-secondary rounded mb-3" />
                   <div className="h-4 w-full bg-secondary rounded mb-2" />
@@ -108,7 +108,7 @@ function NewsCard({
       style={{ animationDelay: delay }}
     >
       {/* Image */}
-      <div className="relative h-48 bg-gradient-to-br from-secondary to-secondary/70 overflow-hidden">
+      <div className="relative aspect-square w-full bg-gradient-to-br from-secondary to-secondary/70 overflow-hidden">
         {news.imageUrl ? (
           <img
             src={news.imageUrl}

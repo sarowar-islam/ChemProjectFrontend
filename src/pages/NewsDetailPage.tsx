@@ -63,7 +63,7 @@ export default function NewsDetailPage() {
         <div className="animate-pulse space-y-4 max-w-2xl mx-auto">
           <div className="h-8 bg-secondary rounded w-3/4 mx-auto" />
           <div className="h-4 bg-secondary rounded w-1/2 mx-auto" />
-          <div className="h-64 bg-secondary rounded w-full mt-6" />
+          <div className="aspect-square max-w-2xl mx-auto bg-secondary rounded-2xl w-full mt-6" />
         </div>
       </div>
     );
@@ -124,8 +124,8 @@ export default function NewsDetailPage() {
 
         {/* Featured Image Slideshow */}
         {images.length > 0 && (
-          <div className="relative rounded-2xl overflow-hidden shadow-elevated border border-border mb-8 bg-card group">
-            <div className="relative aspect-video w-full">
+          <div className="relative max-w-2xl mx-auto rounded-2xl overflow-hidden shadow-elevated border border-border mb-8 bg-card group">
+            <div className="relative aspect-square w-full">
               <img
                 key={currentDisplayImage}
                 src={currentDisplayImage}

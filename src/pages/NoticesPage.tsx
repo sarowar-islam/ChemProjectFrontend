@@ -1,9 +1,8 @@
 import { useState } from 'react';
-import { Bell, Search, ExternalLink, FileText } from 'lucide-react';
+import { Bell, Search } from 'lucide-react';
 import { noticeService } from '@/services/notice.service';
-import { Notice } from '@/services/types';
 import { useQuery } from '@tanstack/react-query';
-import { inlineUrl } from '@/lib/utils';
+import { NoticeCard } from '@/components/NoticeCard';
 
 export default function NoticesPage() {
   const [searchQuery, setSearchQuery] = useState('');
@@ -56,85 +55,30 @@ export default function NoticesPage() {
           </div>
         </div>
 
-        {/* Notices Table */}
-        <div className="max-w-5xl mx-auto bg-card border border-border rounded-2xl shadow-sm overflow-hidden">
+        {/* Notices Grid */}
+        <div className="max-w-6xl mx-auto">
           {loading ? (
-            <div className="p-8 space-y-4">
-              {Array.from({ length: 5 }).map((_, i) => (
-                <div key={i} className="h-12 bg-secondary/60 rounded-xl animate-pulse" />
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {Array.from({ length: 6 }).map((_, i) => (
+                <div key={i} className="bg-card border border-border rounded-xl overflow-hidden animate-pulse">
+                  <div className="h-52 bg-secondary" />
+                  <div className="p-5 space-y-3">
+                    <div className="h-5 w-4/5 bg-secondary rounded" />
+                    <div className="h-4 w-1/2 bg-secondary rounded" />
+                  </div>
+                </div>
               ))}
             </div>
           ) : filteredNotices.length === 0 ? (
-            <div className="text-center py-16">
+            <div className="bg-card border border-border rounded-2xl shadow-sm text-center py-16">
               <Bell className="w-12 h-12 mx-auto text-muted-foreground mb-4 opacity-50" />
               <p className="text-muted-foreground text-base">No notices found.</p>
             </div>
           ) : (
-            <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
-                <thead>
-                  <tr className="bg-secondary/50 border-b border-border text-xs sm:text-sm font-semibold text-muted-foreground uppercase tracking-wider">
-                    <th className="py-4 px-4 sm:px-6 w-16 text-center">Sl</th>
-                    <th className="py-4 px-4 sm:px-6">Notice Title</th>
-                    <th className="py-4 px-4 sm:px-6">Published By</th>
-                    <th className="py-4 px-4 sm:px-6 w-36">Published Date</th>
-                    <th className="py-4 px-4 sm:px-6 w-28 text-center">Action</th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-border text-sm">
-                  {filteredNotices.map((notice, index) => {
-                    const isImportant = notice.priority === 'important';
-                    return (
-                      <tr
-                        key={notice.id}
-                        className="hover:bg-secondary/30 transition-colors group"
-                      >
-                        <td className="py-4 px-4 sm:px-6 text-center font-medium text-muted-foreground">
-                          {index + 1}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6">
-                          <div className="flex items-center gap-2">
-                            <span className="font-medium text-foreground group-hover:text-primary transition-colors">
-                              {notice.title}
-                            </span>
-                            {isImportant && (
-                              <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-red-100 text-red-600 shrink-0">
-                                Important
-                              </span>
-                            )}
-                          </div>
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-muted-foreground">
-                          {notice.publishedBy || 'Department of Chemistry'}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-muted-foreground whitespace-nowrap">
-                          {new Date(notice.date).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'short',
-                            day: 'numeric',
-                          })}
-                        </td>
-                        <td className="py-4 px-4 sm:px-6 text-center">
-                          {notice.fileUrl ? (
-                            <a
-                              href={inlineUrl(notice.fileUrl)}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[#166534] text-white hover:bg-[#166534]/90 transition-all shadow-sm"
-                            >
-                              <FileText className="w-3.5 h-3.5" />
-                              Details
-                              <ExternalLink className="w-3 h-3 ml-0.5 opacity-80" />
-                            </a>
-                          ) : (
-                            <span className="text-xs text-muted-foreground italic">No file</span>
-                          )}
-                        </td>
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredNotices.map((notice) => (
+                <NoticeCard key={notice.id} notice={notice} />
+              ))}
             </div>
           )}
         </div>
