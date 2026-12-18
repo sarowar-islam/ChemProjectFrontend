@@ -7,7 +7,9 @@ export function stripHtml(html: string): string {
 
 export function linkifyHtml(html: string): string {
   if (!html) return '';
-  const urlRegex = /(https?:\/\/[^\s<]+[^<.,:;"')\]\s])/g;
+  const urlPattern = 'https?:\\/\\/[^\\s<]+[^<.,:;"\')\\]\\s]';
+  const testRegex = new RegExp(urlPattern);
+  const replaceRegex = new RegExp(`(${urlPattern})`, 'g');
 
   const tempDiv = document.createElement('div');
   tempDiv.innerHTML = html;
@@ -15,9 +17,12 @@ export function linkifyHtml(html: string): string {
   const walkAndLinkify = (node: Node) => {
     if (node.nodeType === Node.TEXT_NODE) {
       const text = node.nodeValue || '';
-      if (urlRegex.test(text)) {
+      if (testRegex.test(text)) {
         const span = document.createElement('span');
-        span.innerHTML = text.replace(urlRegex, '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-accent/80">$1</a>');
+        span.innerHTML = text.replace(
+          replaceRegex,
+          '<a href="$1" target="_blank" rel="noopener noreferrer" class="text-accent underline hover:text-accent/80 break-words [overflow-wrap:anywhere]">$1</a>'
+        );
         node.parentNode?.replaceChild(span, node);
       }
     } else if (node.nodeType === Node.ELEMENT_NODE) {

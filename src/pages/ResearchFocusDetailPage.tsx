@@ -131,7 +131,7 @@ export default function ResearchFocusDetailPage() {
         </div>
 
         {/* Main Details Section */}
-        <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-sm">
+        <div className="bg-card border border-border rounded-xl sm:rounded-2xl p-4 sm:p-8 md:p-10 shadow-sm overflow-hidden">
           {focusItem.details ? (
             <div
               className="prose dark:prose-invert max-w-none text-foreground/90 leading-relaxed [&_p]:mb-4 [&_p]:text-base [&_p]:leading-7 [&_ul]:list-disc [&_ul]:pl-6 [&_ul]:my-4 [&_ol]:list-decimal [&_ol]:pl-6 [&_ol]:my-4 [&_li]:my-1.5 [&_li]:text-foreground/90 [&_a]:text-accent [&_a]:underline hover:[&_a]:text-accent/80 [&_strong]:text-foreground [&_h1]:text-foreground [&_h1]:text-2xl [&_h1]:font-bold [&_h1]:mt-6 [&_h1]:mb-3 [&_h2]:text-foreground [&_h2]:text-xl [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-3 [&_h3]:text-foreground [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:mt-5 [&_h3]:mb-2"

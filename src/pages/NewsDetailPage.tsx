@@ -117,7 +117,7 @@ export default function NewsDetailPage() {
             )}
           </div>
 
-          <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight">
+          <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-foreground leading-tight break-words">
             {newsItem.title}
           </h1>
         </div>
@@ -165,12 +165,12 @@ export default function NewsDetailPage() {
 
         {/* Article Content */}
         <div
-          className="prose prose-lg max-w-none text-foreground leading-relaxed space-y-6 bg-card p-6 sm:p-10 rounded-2xl border border-border shadow-sm [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_a]:text-accent [&_a]:underline hover:[&_a]:text-accent/80"
+          className="prose prose-sm sm:prose-base md:prose-lg dark:prose-invert max-w-none w-full overflow-hidden text-foreground leading-relaxed space-y-4 sm:space-y-6 bg-card p-4 sm:p-8 md:p-10 rounded-xl sm:rounded-2xl border border-border shadow-sm [&_ul]:list-disc [&_ul]:pl-5 sm:[&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-5 sm:[&_ol]:pl-6 [&_li]:my-1 [&_a]:text-accent [&_a]:underline hover:[&_a]:text-accent/80 [&_a]:[overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: linkifyHtml(newsItem.content) }}
         />
 
         {/* Share / Footer actions */}
-        <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
           <button
             onClick={() => {
               navigator.clipboard.writeText(window.location.href);

@@ -83,7 +83,7 @@ export default function ProjectDetailPage() {
           </span>
         </div>
 
-        <h1 className="font-heading text-3xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4">
+        <h1 className="font-heading text-2xl sm:text-4xl md:text-5xl font-bold text-foreground mb-4 break-words">
           {project.title}
         </h1>
 
@@ -96,7 +96,7 @@ export default function ProjectDetailPage() {
         </div>
 
         <div
-          className="prose prose-lg max-w-none text-foreground leading-relaxed mb-8 [&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:my-1 [&_a]:text-accent [&_a]:underline hover:[&_a]:text-accent/80"
+          className="prose prose-sm sm:prose-base md:prose-lg dark:prose-invert max-w-none w-full overflow-hidden text-foreground leading-relaxed mb-8 [&_ul]:list-disc [&_ul]:pl-5 sm:[&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-5 sm:[&_ol]:pl-6 [&_li]:my-1 [&_a]:text-accent [&_a]:underline hover:[&_a]:text-accent/80 [&_a]:[overflow-wrap:anywhere]"
           dangerouslySetInnerHTML={{ __html: linkifyHtml(project.description) }}
         />
 
@@ -106,15 +106,15 @@ export default function ProjectDetailPage() {
               href={project.researchLink}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-accent font-medium hover:underline text-base"
+              className="inline-flex items-center gap-2 text-accent font-medium hover:underline text-sm sm:text-base break-words [overflow-wrap:anywhere]"
             >
               <span>Visit External Project / Research Link</span>
-              <ExternalLink className="w-4 h-4" />
+              <ExternalLink className="w-4 h-4 shrink-0" />
             </a>
           </div>
         )}
 
-        <div className="flex items-center justify-between border-t border-border pt-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
           <button
             onClick={() => {
               navigator.clipboard.writeText(window.location.href);

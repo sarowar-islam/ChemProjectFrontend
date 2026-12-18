@@ -427,6 +427,35 @@
     overflow: hidden;
   }
 
+  /* Prevent rich-text content and long URLs from overflowing cards/viewports */
+  .prose {
+    max-width: 100%;
+    overflow-wrap: break-word;
+    word-wrap: break-word;
+  }
+
+  .prose a {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .prose pre,
+  .prose code {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  .prose img {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .prose table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
   @keyframes fadeIn {
     from { opacity: 0; }
     to { opacity: 1; }

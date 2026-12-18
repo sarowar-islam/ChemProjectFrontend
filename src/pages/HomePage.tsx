@@ -8,7 +8,7 @@ import { settingsService } from '@/services/settings.service';
 import { researchFocusService } from '@/services/researchFocus.service';
 import { Notice, News, ResearchFocus } from '@/services/types';
 import HeroTitle from '@/components/HeroTitle';
-import { linkifyHtml } from '@/lib/htmlUtils';
+import { linkifyHtml, stripHtml } from '@/lib/htmlUtils';
 import { SEO } from '@/components/SEO';
 import { InstrumentsOverview } from '@/components/InstrumentsOverview';
 import { NoticeCard } from '@/components/NoticeCard';
@@ -538,7 +538,9 @@ function NewsCard({ newsItem, delay }: { newsItem: News; delay: string }) {
             {new Date(newsItem.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
           </div>
           <h3 className="font-heading font-semibold text-foreground text-base line-clamp-2 group-hover:text-accent transition-colors mb-2">{newsItem.title}</h3>
-          <p className="text-xs text-muted-foreground line-clamp-2" dangerouslySetInnerHTML={{ __html: newsItem.summary || newsItem.content }} />
+          <p className="text-xs text-muted-foreground line-clamp-2">
+            {stripHtml(newsItem.summary || newsItem.content)}
+          </p>
         </div>
         <div className="mt-4 flex items-center gap-1 text-xs font-semibold text-accent">
           Read Article <ArrowRight className="w-3.5 h-3.5" />

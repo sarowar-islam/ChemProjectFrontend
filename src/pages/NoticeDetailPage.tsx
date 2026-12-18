@@ -71,7 +71,7 @@ export default function NoticeDetailPage() {
         </button>
 
         {/* Notice Card Container */}
-        <div className="bg-card border border-border rounded-2xl p-6 sm:p-10 shadow-sm">
+        <div className="bg-card border border-border rounded-xl sm:rounded-2xl p-4 sm:p-8 md:p-10 shadow-sm overflow-hidden">
           <div className="flex items-start gap-4 mb-6">
             <div className="p-3 rounded-xl bg-accent/15 text-accent">
               <Bell className="w-6 h-6" />
@@ -93,13 +93,13 @@ export default function NoticeDetailPage() {
             </div>
           </div>
 
-          <div className="prose prose-lg max-w-none text-muted-foreground leading-relaxed pt-4 border-t border-border">
-            <p className="whitespace-pre-wrap text-foreground/90 text-base sm:text-lg">
+          <div className="prose prose-sm sm:prose-base md:prose-lg dark:prose-invert max-w-none w-full text-muted-foreground leading-relaxed pt-4 border-t border-border">
+            <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-foreground/90 text-sm sm:text-base md:text-lg">
               {notice.content}
             </p>
           </div>
 
-          <div className="mt-8 flex items-center justify-between border-t border-border pt-6">
+          <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-6">
             <button
               onClick={() => {
                 navigator.clipboard.writeText(window.location.href);
